@@ -19,8 +19,10 @@ export type IAuthState = {
   isRelogin: boolean
   // "Connect with Trusted Shops": waiting for the merchant in the Control Center
   isConnecting: boolean
-  // The Control Center window has closed and the shop is picking up its credentials
+  // The Control Center sent the credentials and the shop is signing in with them
   isConnectFinishing: boolean
+  // One-click credentials were handed to the base layer, which hasn't confirmed the save yet
+  isConnectSavePending: boolean
   connectError: Nullable<ConnectFailure>
   connectNotice: Nullable<ConnectNotice>
 }
@@ -30,6 +32,7 @@ export interface IAuthStore {
   signIn: (request: IAuthRequest) => void
   connectWithControlCenter: () => void
   cancelConnectWithControlCenter: () => void
+  onCredentialsSaveResult: (status: string, message?: string) => void
   setIsAuthLoading: (value: boolean) => void
   setUser: () => void
   refresh: (request: IAuthRequest) => void

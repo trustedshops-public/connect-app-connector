@@ -520,6 +520,10 @@
         "title": "Shop nicht verbunden",
         "text": "Bei uns ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal."
       },
+      "notAllowed": {
+        "title": "Dieser Shop kann nicht mit einem Klick verbunden werden",
+        "text": "Die Adresse dieses Shops ist im Kontrollzentrum nicht als einer deiner Shops hinterlegt. Verbinde ihn stattdessen mit Client ID und Client Secret."
+      },
       "credentialsRejected": {
         "title": "Shop erneut verbinden",
         "text": "Die Zugangsdaten deines Shops wurden im Kontrollzentrum gelöscht. Bitte verbinde den Shop erneut, um die Verbindung wiederherzustellen."

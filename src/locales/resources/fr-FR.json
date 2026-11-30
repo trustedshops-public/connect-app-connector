@@ -518,6 +518,10 @@
         "title": "Boutique non connectée",
         "text": "Un problème est survenu de notre côté. Réessayez dans un instant."
       },
+      "notAllowed": {
+        "title": "Cette boutique ne peut pas être connectée en un clic",
+        "text": "L'adresse de cette boutique n'est pas enregistrée parmi vos boutiques dans le Centre de contrôle. Connectez-la plutôt avec le Client ID et le Client Secret."
+      },
       "credentialsRejected": {
         "title": "Connectez à nouveau votre boutique",
         "text": "Les identifiants utilisés par votre boutique ont été supprimés dans le Centre de contrôle. Reconnectez-la pour rétablir la connexion."

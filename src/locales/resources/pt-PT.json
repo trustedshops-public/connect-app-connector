@@ -517,6 +517,10 @@
         "title": "Loja não ligada",
         "text": "Ocorreu um erro do nosso lado. Tente novamente dentro de momentos."
       },
+      "notAllowed": {
+        "title": "Esta loja não pode ser ligada com um clique",
+        "text": "O endereço desta loja não está registado como uma das suas lojas no Centro de Controlo. Ligue-a com o Client ID e o Client Secret."
+      },
       "credentialsRejected": {
         "title": "Ligue novamente a sua loja",
         "text": "As credenciais que a sua loja usava foram eliminadas no Centro de Controlo. Ligue-a novamente para restabelecer a ligação."

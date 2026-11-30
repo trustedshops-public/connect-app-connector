@@ -51,10 +51,11 @@ const LoginPageModule: FC<{
   const [emptyFields, setEmptyFields] = useState({ clientId: false, clientSecret: false })
   // The manual form was submitted: its sign-in is running or has failed.
   const [isSubmitted, setIsSubmitted] = useState(false)
-  // "Connect with Trusted Shops" comes first when it is configured; the client
-  // ID and secret form is offered once it didn't work, or while waiting.
-  const [connectAvailable] = useState(isConnectFlowAvailable)
-  const [showManualForm, setShowManualForm] = useState(!connectAvailable)
+  // "Connect with Trusted Shops" comes first when it is configured and the shop
+  // system supports it (not Lightspeed); the client ID and secret form is
+  // offered once it didn't work, or while waiting.
+  const connectAvailable = isConnectFlowAvailable(infoOfSystem.nameOfSystem)
+  const [showManualForm, setShowManualForm] = useState(false)
 
   useEffect(() => {
     setNameOfSystem(
@@ -65,6 +66,12 @@ const LoginPageModule: FC<{
   useEffect(() => {
     setPhrasesByKey(PHRASES_AUTH_KEYS)
   }, [])
+
+  // This shop can't connect with one click, so trying again won't help: go
+  // straight to the client ID and secret.
+  useEffect(() => {
+    if (connectError === 'not_allowed') setShowManualForm(true)
+  }, [connectError])
 
   const onSubmit: SubmitHandler<IFormLogin> = data => {
     const empty = { clientId: !data.clientId, clientSecret: !data.clientSecret }
@@ -131,6 +138,12 @@ const LoginPageModule: FC<{
           title: phrasesByKey.authentication_connect_failed_title,
           text: phrasesByKey.authentication_connect_failed_text,
           hint: phrasesByKey.authentication_connect_closed_hint,
+        }
+      case 'not_allowed':
+        return {
+          tone: 'warning',
+          title: phrasesByKey.authentication_connect_not_allowed_title,
+          text: phrasesByKey.authentication_connect_not_allowed_text,
         }
     }
     switch (connectNotice) {
@@ -215,6 +228,17 @@ const LoginPageModule: FC<{
         {phrasesByKey.authentication_manual_get_credentials}
         <img src={ExternalLinkLarge} alt="" width={24} height={24} />
       </a>
+
+      {connectError === 'not_allowed' && !isManualRejected && !hasEmptyField && (
+        <Callout
+          id="connectNotAllowed"
+          tone="warning"
+          title={phrasesByKey.authentication_connect_not_allowed_title}
+          padding="14px 16px"
+        >
+          {phrasesByKey.authentication_connect_not_allowed_text}
+        </Callout>
+      )}
 
       {(isManualRejected || hasEmptyField) && (
         <Callout id="credentialsError" tone="error" padding="14px 16px">
@@ -314,7 +338,7 @@ const LoginPageModule: FC<{
     <div className="ts-font-inter ts-flex ts-min-h-screen sm:ts-h-screen sm:ts-overflow-hidden ts-bg-white">
       <div className="ts-w-full sm:ts-w-1/2 ts-flex ts-flex-col ts-min-h-screen sm:ts-h-screen sm:ts-overflow-y-auto">
         <div className="ts-flex-1 ts-flex ts-items-center ts-justify-center ts-px-4 sm:ts-px-8 ts-py-6">
-          {showManualForm ? manualForm : connectSection}
+          {showManualForm || !connectAvailable ? manualForm : connectSection}
         </div>
 
         <div className="ts-px-4 sm:ts-px-8 ts-py-8 ts-flex ts-flex-col ts-items-center">

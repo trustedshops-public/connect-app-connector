@@ -534,6 +534,10 @@
         "title": "Shop not connected",
         "text": "Something went wrong on our side. Try again in a moment."
       },
+      "notAllowed": {
+        "title": "This shop can't connect with one click",
+        "text": "This shop's address isn't saved as one of your shops in the Control Centre. Connect it with your Client ID and Client Secret instead."
+      },
       "credentialsRejected": {
         "title": "Connect your shop again",
         "text": "The credentials your shop used were deleted in the Control Centre. Connect again to restore the connection."

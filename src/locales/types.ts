@@ -396,6 +396,8 @@ export type AUTH_KEYS = {
   authentication_connect_access_denied_text: string
   authentication_connect_failed_title: string
   authentication_connect_failed_text: string
+  authentication_connect_not_allowed_title: string
+  authentication_connect_not_allowed_text: string
   authentication_connect_credentials_rejected_title: string
   authentication_connect_credentials_rejected_text: string
   authentication_connect_disconnected_title: string

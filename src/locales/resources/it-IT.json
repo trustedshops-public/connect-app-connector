@@ -518,6 +518,10 @@
         "title": "Negozio non collegato",
         "text": "Si è verificato un problema da parte nostra. Riprova tra un momento."
       },
+      "notAllowed": {
+        "title": "Questo negozio non può essere collegato con un clic",
+        "text": "L'indirizzo di questo negozio non è registrato tra i tuoi negozi nel Centro di Controllo. Collegalo invece con il Client ID e il Client Secret."
+      },
       "credentialsRejected": {
         "title": "Collega di nuovo il tuo negozio",
         "text": "Le credenziali usate dal tuo negozio sono state eliminate nel Centro di Controllo. Collegalo di nuovo per ripristinare la connessione."
