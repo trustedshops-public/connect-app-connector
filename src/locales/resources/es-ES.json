@@ -518,10 +518,6 @@
         "title": "Tienda no conectada",
         "text": "Algo ha fallado por nuestra parte. Vuelve a intentarlo en un momento."
       },
-      "notAllowed": {
-        "title": "Esta tienda no se puede conectar con un clic",
-        "text": "La dirección de esta tienda no figura como una de tus tiendas en el Centro de Control. Conéctala con el Client ID y el Client Secret."
-      },
       "credentialsRejected": {
         "title": "Vuelve a conectar tu tienda",
         "text": "Las credenciales que usaba tu tienda se eliminaron en el Centro de Control. Vuelve a conectarla para restablecer la conexión."

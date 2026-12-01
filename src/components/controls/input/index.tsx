@@ -69,6 +69,10 @@ type InputProps = {
   id?: string
   placeholder?: string
   labelClass?: string
+  // For credentials typed in by hand: no browser autofill or saving, and
+  // password managers skip the field. Inside a shop admin, the browser would
+  // otherwise fill in the admin's own login.
+  noAutofill?: boolean
 }
 
 const handleInputChange = (e: { target: { value: string } }) => {
@@ -90,6 +94,7 @@ export const InputH: FC<InputProps> = ({
   id,
   placeholder,
   labelClass,
+  noAutofill,
 }) => (
   <label
     id={`input_Wrapper_${id}`}
@@ -110,6 +115,15 @@ export const InputH: FC<InputProps> = ({
       type={type}
       disabled={disabled}
       placeholder={placeholder}
+      {...(noAutofill && {
+        // Chrome ignores "off" on password fields, but not "new-password".
+        autoComplete: type === 'password' ? 'new-password' : 'off',
+        spellcheck: false,
+        'data-1p-ignore': true,
+        'data-lpignore': 'true',
+        'data-bwignore': true,
+        'data-form-type': 'other',
+      })}
       {...register(registerName, { required, onChange: handleInputChange })}
       className={`ts-shadow-input ts-text-sm ts-border-gray-border ts-rounded ts-h-8 ts-p-2 ts-mt-1 disabled:ts-bg-gradient-to-b disabled:ts-appearance-none disabled:ts-from-gray-light-400 disabled:ts-to-gray-light-400 disabled:ts-text-secondary disabled:ts-text-opacity-50 disabled:ts-border-gray-600 disabled:ts-cursor-not-allowed
                 ${customClass && customClass}

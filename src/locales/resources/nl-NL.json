@@ -518,10 +518,6 @@
         "title": "Winkel niet gekoppeld",
         "text": "Er is bij ons iets misgegaan. Probeer het zo opnieuw."
       },
-      "notAllowed": {
-        "title": "Deze winkel kan niet met één klik worden gekoppeld",
-        "text": "Het adres van deze winkel staat in het controlecentrum niet bij je winkels. Koppel hem in plaats daarvan met de Client ID en het Client Secret."
-      },
       "credentialsRejected": {
         "title": "Koppel je winkel opnieuw",
         "text": "De inloggegevens van je winkel zijn verwijderd in het controlecentrum. Koppel opnieuw om de verbinding te herstellen."

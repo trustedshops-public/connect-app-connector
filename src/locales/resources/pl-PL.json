@@ -518,10 +518,6 @@
         "title": "Sklep nie został połączony",
         "text": "Coś poszło nie tak po naszej stronie. Spróbuj ponownie za chwilę."
       },
-      "notAllowed": {
-        "title": "Tego sklepu nie można połączyć jednym kliknięciem",
-        "text": "Adres tego sklepu nie jest zapisany jako jeden z Twoich sklepów w Centrum Kontrolnym. Połącz go za pomocą Client ID i Client Secret."
-      },
       "credentialsRejected": {
         "title": "Połącz sklep ponownie",
         "text": "Dane dostępowe używane przez Twój sklep zostały usunięte w Centrum Kontrolnym. Połącz sklep ponownie, aby przywrócić połączenie."

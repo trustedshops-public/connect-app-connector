@@ -88,8 +88,6 @@ export const PHRASES_AUTH_KEYS: AUTH_KEYS = {
   authentication_connect_access_denied_text: 'authentication.connect.accessDenied.text',
   authentication_connect_failed_title: 'authentication.connect.failed.title',
   authentication_connect_failed_text: 'authentication.connect.failed.text',
-  authentication_connect_not_allowed_title: 'authentication.connect.notAllowed.title',
-  authentication_connect_not_allowed_text: 'authentication.connect.notAllowed.text',
   authentication_connect_credentials_rejected_title:
     'authentication.connect.credentialsRejected.title',
   authentication_connect_credentials_rejected_text:

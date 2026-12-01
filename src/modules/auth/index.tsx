@@ -68,7 +68,8 @@ const LoginPageModule: FC<{
   }, [])
 
   // This shop can't connect with one click, so trying again won't help: go
-  // straight to the client ID and secret.
+  // straight to the client ID and secret, which the Control Centre shows the
+  // merchant to copy.
   useEffect(() => {
     if (connectError === 'not_allowed') setShowManualForm(true)
   }, [connectError])
@@ -138,12 +139,6 @@ const LoginPageModule: FC<{
           title: phrasesByKey.authentication_connect_failed_title,
           text: phrasesByKey.authentication_connect_failed_text,
           hint: phrasesByKey.authentication_connect_closed_hint,
-        }
-      case 'not_allowed':
-        return {
-          tone: 'warning',
-          title: phrasesByKey.authentication_connect_not_allowed_title,
-          text: phrasesByKey.authentication_connect_not_allowed_text,
         }
     }
     switch (connectNotice) {
@@ -229,17 +224,6 @@ const LoginPageModule: FC<{
         <img src={ExternalLinkLarge} alt="" width={24} height={24} />
       </a>
 
-      {connectError === 'not_allowed' && !isManualRejected && !hasEmptyField && (
-        <Callout
-          id="connectNotAllowed"
-          tone="warning"
-          title={phrasesByKey.authentication_connect_not_allowed_title}
-          padding="14px 16px"
-        >
-          {phrasesByKey.authentication_connect_not_allowed_text}
-        </Callout>
-      )}
-
       {(isManualRejected || hasEmptyField) && (
         <Callout id="credentialsError" tone="error" padding="14px 16px">
           {hasEmptyField
@@ -252,6 +236,7 @@ const LoginPageModule: FC<{
         className="ts-flex ts-flex-col ts-gap-6 ts-w-full"
         onSubmit={handleSubmit(onSubmit)}
         noValidate
+        autoComplete="off"
       >
         <InputH
           id={'clientId'}
@@ -263,6 +248,7 @@ const LoginPageModule: FC<{
           disabled={isManualBusy}
           placeholder={phrasesByKey.authentication_manual_client_placeholder}
           customClass={fieldClass(clientIdError)}
+          noAutofill
           required
         />
         <div className="ts-flex ts-flex-col ts-gap-2">
@@ -277,6 +263,7 @@ const LoginPageModule: FC<{
             disabled={isManualBusy}
             placeholder={phrasesByKey.authentication_manual_secret_placeholder}
             customClass={fieldClass(clientSecretError)}
+            noAutofill
             required
           />
           <p
