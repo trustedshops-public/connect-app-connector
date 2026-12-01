@@ -1,6 +1,6 @@
 import { h } from 'preact'
 import { FC, useEffect, useState } from 'preact/compat'
-import { useForm, SubmitHandler } from 'react-hook-form'
+import { useForm, SubmitErrorHandler, SubmitHandler } from 'react-hook-form'
 import { IFormValues, InputH } from '@/components/controls/input'
 import TextWithLink from '@/components/layouts/textWithLink'
 import Spinner from '@/components/layouts/spinner'
@@ -80,6 +80,15 @@ const LoginPageModule: FC<{
     if (empty.clientId || empty.clientSecret) return
     setIsSubmitted(true)
     signIn(data)
+  }
+
+  // Both fields are registered as required, so with an empty one
+  // react-hook-form never calls onSubmit: mark the empty fields here instead.
+  const onInvalid: SubmitErrorHandler<IFormLogin> = errors => {
+    setEmptyFields({
+      clientId: Boolean(errors.clientId),
+      clientSecret: Boolean(errors.clientSecret),
+    })
   }
 
   // Leaving the waiting card for the form gives up on the Control Centre window.
@@ -234,7 +243,7 @@ const LoginPageModule: FC<{
 
       <form
         className="ts-flex ts-flex-col ts-gap-6 ts-w-full"
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit, onInvalid)}
         noValidate
         autoComplete="off"
       >
