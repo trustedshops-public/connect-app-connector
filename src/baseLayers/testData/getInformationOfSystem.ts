@@ -47,6 +47,14 @@ export const getInformationOfSystem = (
         allowsSupportTrstdLogin: true,
         allowsSupportStructuredMarkup: true,
       }
+    // Lightspeed connects with the client ID and secret only (see isManualOnlySystem).
+    case 'lightspeed':
+      return {
+        nameOfSystem: 'Lightspeed',
+        versionNumberOfSystem: 'mockBLSystemTest-0.0.1',
+        versionNumberOfPlugin: 'mockBLPlugin-0.0.1',
+        useVersionNumberOfConnector: '2.0',
+      }
     case 'no_value':
       return {}
 

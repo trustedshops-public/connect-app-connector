@@ -1,6 +1,6 @@
 import { h } from 'preact'
 import { FC, useEffect, useState } from 'preact/compat'
-import { useForm, SubmitHandler } from 'react-hook-form'
+import { useForm, SubmitErrorHandler, SubmitHandler } from 'react-hook-form'
 import { IFormValues, InputH } from '@/components/controls/input'
 import TextWithLink from '@/components/layouts/textWithLink'
 import Spinner from '@/components/layouts/spinner'
@@ -51,10 +51,11 @@ const LoginPageModule: FC<{
   const [emptyFields, setEmptyFields] = useState({ clientId: false, clientSecret: false })
   // The manual form was submitted: its sign-in is running or has failed.
   const [isSubmitted, setIsSubmitted] = useState(false)
-  // "Connect with Trusted Shops" comes first when it is configured; the client
-  // ID and secret form is offered once it didn't work, or while waiting.
-  const [connectAvailable] = useState(isConnectFlowAvailable)
-  const [showManualForm, setShowManualForm] = useState(!connectAvailable)
+  // "Connect with Trusted Shops" comes first when it is configured and the shop
+  // system supports it (not Lightspeed); the client ID and secret form is
+  // offered once it didn't work, or while waiting.
+  const connectAvailable = isConnectFlowAvailable(infoOfSystem.nameOfSystem)
+  const [showManualForm, setShowManualForm] = useState(false)
 
   useEffect(() => {
     setNameOfSystem(
@@ -66,12 +67,28 @@ const LoginPageModule: FC<{
     setPhrasesByKey(PHRASES_AUTH_KEYS)
   }, [])
 
+  // This shop can't connect with one click, so trying again won't help: go
+  // straight to the client ID and secret, which the Control Centre shows the
+  // merchant to copy.
+  useEffect(() => {
+    if (connectError === 'not_allowed') setShowManualForm(true)
+  }, [connectError])
+
   const onSubmit: SubmitHandler<IFormLogin> = data => {
     const empty = { clientId: !data.clientId, clientSecret: !data.clientSecret }
     setEmptyFields(empty)
     if (empty.clientId || empty.clientSecret) return
     setIsSubmitted(true)
     signIn(data)
+  }
+
+  // Both fields are registered as required, so with an empty one
+  // react-hook-form never calls onSubmit: mark the empty fields here instead.
+  const onInvalid: SubmitErrorHandler<IFormLogin> = errors => {
+    setEmptyFields({
+      clientId: Boolean(errors.clientId),
+      clientSecret: Boolean(errors.clientSecret),
+    })
   }
 
   // Leaving the waiting card for the form gives up on the Control Centre window.
@@ -226,8 +243,9 @@ const LoginPageModule: FC<{
 
       <form
         className="ts-flex ts-flex-col ts-gap-6 ts-w-full"
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit, onInvalid)}
         noValidate
+        autoComplete="off"
       >
         <InputH
           id={'clientId'}
@@ -239,6 +257,7 @@ const LoginPageModule: FC<{
           disabled={isManualBusy}
           placeholder={phrasesByKey.authentication_manual_client_placeholder}
           customClass={fieldClass(clientIdError)}
+          noAutofill
           required
         />
         <div className="ts-flex ts-flex-col ts-gap-2">
@@ -253,6 +272,7 @@ const LoginPageModule: FC<{
             disabled={isManualBusy}
             placeholder={phrasesByKey.authentication_manual_secret_placeholder}
             customClass={fieldClass(clientSecretError)}
+            noAutofill
             required
           />
           <p
@@ -314,7 +334,7 @@ const LoginPageModule: FC<{
     <div className="ts-font-inter ts-flex ts-min-h-screen sm:ts-h-screen sm:ts-overflow-hidden ts-bg-white">
       <div className="ts-w-full sm:ts-w-1/2 ts-flex ts-flex-col ts-min-h-screen sm:ts-h-screen sm:ts-overflow-y-auto">
         <div className="ts-flex-1 ts-flex ts-items-center ts-justify-center ts-px-4 sm:ts-px-8 ts-py-6">
-          {showManualForm ? manualForm : connectSection}
+          {showManualForm || !connectAvailable ? manualForm : connectSection}
         </div>
 
         <div className="ts-px-4 sm:ts-px-8 ts-py-8 ts-flex ts-flex-col ts-items-center">
