@@ -458,7 +458,7 @@
     "button": {
       "submit": "Collega"
     },
-    "client": "Client ID",
+    "client": "ID cliente",
     "credentials": {
       "connect": {
         "title": "Collega il tuo negozio"
@@ -468,11 +468,11 @@
           "text": "Trova il tuo Client ID e il tuo Client Secret nel [%s]Centro di Controllo Trusted Shops[%s]",
           "url": "https://app.etrusted.[STAGE]/settings/sso-clients"
         },
-        "text": "Sono diverse dai dati di accesso a Trusted Shops.",
+        "text": "Queste credenziali sono diverse dai tuoi dati di login per Trusted Shops.",
         "title": "Hai appena iniziato?"
       }
     },
-    "error": "Copia di nuovo entrambi i valori dal Centro di Controllo. Il Client ID o il Client Secret non corrisponde.",
+    "error": "Ricopia entrambi i valori dal Centro di Controllo. L'ID cliente o il client secret non corrispondono.",
     "integrationGuide": {
       "text": "Come collegare il tuo negozio",
       "url": "https://help.etrusted.com/hc/it/articles/4905016318237"
@@ -481,34 +481,34 @@
       "text": "[%s]Non sei ancora cliente?[%s]",
       "url_1": "https://booking.trustedshops.com"
     },
-    "secret": "Client Secret",
+    "secret": "Client secret",
     "supporthelp": {
       "text": "[%s]Hai bisogno di aiuto per creare il Client ID e il Client Secret?",
       "url_1": "mailto:members@trustedshops.com"
     },
     "title": "Ti diamo il benvenuto a Easy Integration di Trusted Shops!",
     "connect": {
-      "text": "Così potrai usare tutte le funzionalità di Trusted Shops direttamente nella dashboard di {{shopSystemName}}.",
+      "text": "In questo modo potrai utilizzare tutte le funzionalità di Trusted Shops direttamente nella tua dashboard {{shopSystemName}}.",
       "button": "Collega ora",
       "waiting": "In attesa di approvazione",
-      "waitingHint": "Approva la connessione nella finestra di Trusted Shops appena aperta.",
-      "windowNotShowing": "Non vedi la finestra?",
+      "waitingHint": "Approva il collegamento nella finestra Trusted Shops appena aperta.",
+      "windowNotShowing": "La finestra non compare?",
       "openWindow": "Apri finestra",
       "manual": "Inserisci le credenziali manualmente",
       "retry": "Riprova",
       "finishing": {
-        "title": "Quasi fatto",
-        "text": "Il tuo negozio sta completando la connessione."
+        "title": "Ci siamo quasi",
+        "text": "Il tuo negozio sta completando il collegamento."
       },
       "popupBlocked": {
-        "title": "Consenti i pop-up per questa pagina",
-        "text": "Il tuo browser ha bloccato la finestra del Centro di Controllo. Consenti i pop-up nella barra degli indirizzi, poi riprova.",
-        "hint": "Non puoi consentire i pop-up?"
+        "title": "Consenti popup per questa pagina",
+        "text": "Il tuo browser ha bloccato la finestra del Centro di Controllo. Consenti i popup nella barra degli indirizzi e riprova.",
+        "hint": "Non è possibile consentire i popup?"
       },
       "closed": {
-        "title": "Collega di nuovo il tuo negozio",
-        "text": "La finestra del Centro di Controllo è stata chiusa prima che il negozio fosse collegato. Riprova quando sei pronto.",
-        "hint": "Ancora non funziona?"
+        "title": "Collega nuovamente il tuo negozio",
+        "text": "La finestra del Centro di Controllo si è chiusa prima del collegamento del negozio. Riprova quando è tutto pronto.",
+        "hint": "Non funziona ancora?"
       },
       "accessDenied": {
         "title": "Collega di nuovo il tuo negozio",
@@ -519,23 +519,23 @@
         "text": "Si è verificato un problema da parte nostra. Riprova tra un momento."
       },
       "credentialsRejected": {
-        "title": "Collega di nuovo il tuo negozio",
-        "text": "Le credenziali usate dal tuo negozio sono state eliminate nel Centro di Controllo. Collegalo di nuovo per ripristinare la connessione."
+        "title": "Collega nuovamente il tuo negozio",
+        "text": "Le credenziali utilizzate dal tuo negozio sono state eliminate nel Centro di controllo. Collegati nuovamente per ripristinare la connessione."
       },
       "disconnected": {
         "title": "Negozio scollegato",
-        "text": "Il tuo negozio non è più collegato. Puoi collegarlo di nuovo in qualsiasi momento."
+        "text": "Il tuo negozio non è più collegato. Puoi ricollegarlo in qualsiasi momento."
       }
     },
     "manual": {
       "title": "Inserisci le credenziali manualmente",
-      "text": "Ottieni le credenziali del plugin nel Centro di Controllo. Poi copia il Client ID e il Client Secret nei campi qui sotto.",
-      "getCredentials": "Ottieni credenziali",
+      "text": "Recupera le credenziali del tuo plugin nel Centro di Controllo. Quindi copia l'ID cliente e il client secret nei campi sottostanti.",
+      "getCredentials": "Recupera le credenziali",
       "clientIdPlaceholder": "Incolla il tuo Client ID",
       "secretPlaceholder": "Incolla il tuo Client Secret",
       "back": "Indietro",
-      "connecting": "Connessione in corso",
-      "emptyError": "Inserisci sia il Client ID sia il Client Secret."
+      "connecting": "In collegamento",
+      "emptyError": "Inserisci sia l'ID cliente che il client secret."
     }
   },
   "channelSelect": {
@@ -549,7 +549,7 @@
   },
   "global": {
     "button": {
-      "cancel": "Annulla",
+      "cancel": "Cancella",
       "save": "Salva",
       "submit": "Salva le modifiche"
     },

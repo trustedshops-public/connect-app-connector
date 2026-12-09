@@ -468,13 +468,13 @@
           "text": "Znajdź swój Client ID i Client Secret w [%s]Centrum Kontrolnym Trusted Shops[%s]",
           "url": "https://app.etrusted.[STAGE]/settings/sso-clients"
         },
-        "text": "Różnią się one od danych logowania do Trusted Shops.",
+        "text": "Różnią się od danych logowania do Trusted Shops.",
         "title": "Jesteś tu nowy?"
       }
     },
-    "error": "Skopiuj ponownie obie wartości z Centrum Kontrolnego. Client ID lub Client Secret się nie zgadza.",
+    "error": "Skopiuj obie wartości ponownie z Centrum Kontrolnego. Client ID lub Client Secret są nieprawidłowe.",
     "integrationGuide": {
-      "text": "Jak połączyć sklep",
+      "text": "Jak połączyć swój sklep",
       "url": "https://help.etrusted.com/hc/pl/articles/4905016318237"
     },
     "salesLink": {
@@ -488,26 +488,26 @@
     },
     "title": "Witamy w Łatwa Integracja Trusted Shops",
     "connect": {
-      "text": "Dzięki temu skorzystasz ze wszystkich funkcji Trusted Shops bezpośrednio w panelu {{shopSystemName}}.",
+      "text": "Pozwoli to na korzystanie ze wszystkich funkcji Trusted Shops bezpośrednio w panelu {{shopSystemName}}.",
       "button": "Połącz teraz",
       "waiting": "Oczekiwanie na zatwierdzenie",
-      "waitingHint": "Zatwierdź połączenie w oknie Trusted Shops, które właśnie się otworzyło.",
-      "windowNotShowing": "Nie widzisz okna?",
+      "waitingHint": "Zaakceptuj połączenie w oknie Trusted Shops, które właśnie się otworzyło.",
+      "windowNotShowing": "Okno się nie wyświetla?",
       "openWindow": "Otwórz okno",
-      "manual": "Wprowadź dane dostępowe ręcznie",
+      "manual": "Wprowadź dane uwierzytelniające ręcznie",
       "retry": "Spróbuj ponownie",
       "finishing": {
         "title": "Prawie gotowe",
-        "text": "Twój sklep kończy łączenie."
+        "text": "Kończymy łączenie Twojego sklepu."
       },
       "popupBlocked": {
-        "title": "Zezwól na wyskakujące okna dla tej strony",
-        "text": "Przeglądarka zablokowała okno Centrum Kontrolnego. Zezwól na wyskakujące okna na pasku adresu, a następnie spróbuj ponownie.",
-        "hint": "Nie możesz zezwolić na wyskakujące okna?"
+        "title": "Zezwól na wyświetlanie wyskakujących okienek na tej stronie",
+        "text": "Twoja przeglądarka zablokowała okno Centrum Kontrolnego. Na pasku adresu zezwól na wyświetlanie wyskakujących okienek, a następnie spróbuj ponownie.",
+        "hint": "Nie możesz zezwolić na wyświetlanie wyskakujących okienek?"
       },
       "closed": {
-        "title": "Połącz sklep ponownie",
-        "text": "Okno Centrum Kontrolnego zostało zamknięte, zanim sklep został połączony. Spróbuj ponownie, gdy będziesz gotowy.",
+        "title": "Połącz swój sklep ponownie",
+        "text": "Okno Centrum Kontrolnego zamknęło się, zanim udało się połączyć Twój sklep. Spróbuj ponownie w dogodnym momencie.",
         "hint": "Nadal nie działa?"
       },
       "accessDenied": {
@@ -519,23 +519,23 @@
         "text": "Coś poszło nie tak po naszej stronie. Spróbuj ponownie za chwilę."
       },
       "credentialsRejected": {
-        "title": "Połącz sklep ponownie",
-        "text": "Dane dostępowe używane przez Twój sklep zostały usunięte w Centrum Kontrolnym. Połącz sklep ponownie, aby przywrócić połączenie."
+        "title": "Połącz swój sklep ponownie",
+        "text": "Dane uwierzytelniające, których używał Twój sklep, zostały usunięte w Centrum Kontrolnym. Połącz sklep ponownie, aby przywrócić połączenie."
       },
       "disconnected": {
-        "title": "Sklep odłączony",
-        "text": "Twój sklep nie jest już połączony. Możesz go połączyć ponownie w dowolnym momencie."
+        "title": "Sklep rozłączony",
+        "text": "Twój sklep nie jest już połączony. Możesz połączyć go ponownie w dowolnym momencie."
       }
     },
     "manual": {
-      "title": "Wprowadź dane dostępowe ręcznie",
-      "text": "Pobierz dane dostępowe wtyczki w Centrum Kontrolnym. Następnie skopiuj Client ID i Client Secret do poniższych pól.",
-      "getCredentials": "Pobierz dane dostępowe",
+      "title": "Wprowadź dane uwierzytelniające ręcznie",
+      "text": "W Centrum Kontrolnym uzyskaj dane uwierzytelniające do wtyczki. Następnie skopiuj Client ID i Client Secret i wklej je w polach poniżej.",
+      "getCredentials": "Uzyskaj dane uwierzytelniające",
       "clientIdPlaceholder": "Wklej Client ID",
       "secretPlaceholder": "Wklej Client Secret",
       "back": "Wstecz",
       "connecting": "Łączenie",
-      "emptyError": "Wpisz Client ID i Client Secret."
+      "emptyError": "Podaj zarówno Client ID, jak i Client Secret."
     }
   },
   "channelSelect": {
@@ -554,7 +554,7 @@
       "submit": "Zapisz zmiany"
     },
     "copyright": {
-      "text": "© [YEAR] Trusted Shops SE. All rights reserved. [%s]Imprint & data privacy[%s]",
+      "text": "© [YEAR] Trusted Shops SE. Wszelkie prawa zastrzeżone. [%s]Nota prawna i ochrona danych[%s]",
       "url_1": "https://www.trustedshops.pl/dane-firmy-ochrona-danych/"
     },
     "help": {
