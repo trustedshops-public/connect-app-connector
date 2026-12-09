@@ -456,9 +456,9 @@
   },
   "authentication": {
     "button": {
-      "submit": "Associer"
+      "submit": "Connecter"
     },
-    "client": "Client ID",
+    "client": "Identifiant client",
     "credentials": {
       "connect": {
         "title": "Connectez votre boutique"
@@ -468,11 +468,11 @@
           "text": "Retrouvez votre Client ID et votre Client Secret dans le [%s]Centre de contrôle de Trusted Shops[%s]",
           "url": "https://app.etrusted.[STAGE]/settings/sso-clients"
         },
-        "text": "Ils sont différents de vos identifiants de connexion Trusted Shops.",
+        "text": "Ils diffèrent de vos identifiants Trusted Shops.",
         "title": "Êtes-vous nouveau ici ?"
       }
     },
-    "error": "Copiez à nouveau les deux valeurs depuis le Centre de contrôle. Le Client ID ou le Client Secret ne correspond pas.",
+    "error": "Copiez à nouveau les deux valeurs depuis le Centre de contrôle. L'identifiant client ou le secret client ne correspond pas.",
     "integrationGuide": {
       "text": "Comment connecter votre boutique",
       "url": "https://help.etrusted.com/hc/fr/articles/4905016318237"
@@ -481,34 +481,34 @@
       "text": "[%s]Vous n’êtes pas encore cliente/client ?",
       "url_1": "https://booking.trustedshops.com"
     },
-    "secret": "Client Secret",
+    "secret": "Secret client",
     "supporthelp": {
       "text": "[%s]Besoin d’aide pour créer votre identifiant client et le secret client ?[%s]",
       "url_1": "mailto:members@trustedshops.com"
     },
     "title": "Bienvenue chez Trusted Shops Easy Integration !",
     "connect": {
-      "text": "Vous pourrez ainsi utiliser toutes les fonctionnalités de Trusted Shops directement dans votre tableau de bord {{shopSystemName}}.",
+      "text": "Cela vous permettra d'utiliser toutes les fonctionnalités de Trusted Shops directement dans votre tableau de bord {{shopSystemName}}.",
       "button": "Connecter maintenant",
       "waiting": "En attente d'approbation",
       "waitingHint": "Approuvez la connexion dans la fenêtre Trusted Shops qui vient de s'ouvrir.",
-      "windowNotShowing": "La fenêtre ne s'affiche pas ?",
+      "windowNotShowing": "La fenêtre ne s'affiche pas ?",
       "openWindow": "Ouvrir la fenêtre",
       "manual": "Saisir les identifiants manuellement",
       "retry": "Réessayer",
       "finishing": {
         "title": "Presque terminé",
-        "text": "Votre boutique finalise la connexion."
+        "text": "Votre boutique termine la connexion."
       },
       "popupBlocked": {
-        "title": "Autorisez les fenêtres pop-up pour cette page",
-        "text": "Votre navigateur a bloqué la fenêtre du Centre de contrôle. Autorisez les pop-up dans la barre d'adresse, puis réessayez.",
-        "hint": "Impossible d'autoriser les pop-up ?"
+        "title": "Autorisez les fenêtres contextuelles pour cette page",
+        "text": "Votre navigateur a bloqué la fenêtre du Centre de contrôle. Autorisez les fenêtres contextuelles dans la barre d'adresse, puis pour réessayer.",
+        "hint": "Impossible d'autoriser les fenêtres contextuelles ?"
       },
       "closed": {
-        "title": "Connectez à nouveau votre boutique",
-        "text": "La fenêtre du Centre de contrôle a été fermée avant la connexion de votre boutique. Réessayez quand vous êtes prêt.",
-        "hint": "Toujours pas ?"
+        "title": "Reconnectez votre boutique",
+        "text": "La fenêtre du Centre de contrôle s'est fermée avant que votre boutique ne soit connectée. Réessayez quand vous serez prêt.",
+        "hint": "Cela ne fonctionne toujours pas ?"
       },
       "accessDenied": {
         "title": "Connectez à nouveau votre boutique",
@@ -519,8 +519,8 @@
         "text": "Un problème est survenu de notre côté. Réessayez dans un instant."
       },
       "credentialsRejected": {
-        "title": "Connectez à nouveau votre boutique",
-        "text": "Les identifiants utilisés par votre boutique ont été supprimés dans le Centre de contrôle. Reconnectez-la pour rétablir la connexion."
+        "title": "Reconnectez votre boutique",
+        "text": "Les identifiants utilisés par votre boutique ont été supprimés dans le Centre de contrôle. Reconnectez-vous pour rétablir la connexion."
       },
       "disconnected": {
         "title": "Boutique déconnectée",
@@ -529,13 +529,13 @@
     },
     "manual": {
       "title": "Saisir les identifiants manuellement",
-      "text": "Récupérez les identifiants du plugin dans le Centre de contrôle. Copiez ensuite le Client ID et le Client Secret dans les champs ci-dessous.",
+      "text": "Obtenez vos identifiants de plugin dans le Centre de contrôle. Copiez ensuite l'identifiant client et le secret client dans les champs ci-dessous.",
       "getCredentials": "Obtenir les identifiants",
       "clientIdPlaceholder": "Collez votre Client ID",
       "secretPlaceholder": "Collez votre Client Secret",
       "back": "Retour",
       "connecting": "Connexion en cours",
-      "emptyError": "Saisissez le Client ID et le Client Secret."
+      "emptyError": "Saisissez à la fois l'identifiant client et le secret client."
     }
   },
   "channelSelect": {

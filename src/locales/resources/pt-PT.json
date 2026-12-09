@@ -457,21 +457,21 @@
     "button": {
       "submit": "Ligar"
     },
-    "client": "Client ID",
+    "client": "ID do cliente",
     "credentials": {
       "connect": {
-        "title": "Ligue a sua loja"
+        "title": "Conecte a sua loja"
       },
       "help": {
         "button": {
           "text": "Encontre o Client ID e Client Secret no [%s]Centro de Controlo da Trusted Shops[%s]",
           "url": "https://app.etrusted.[STAGE]/settings/sso-clients"
         },
-        "text": "São diferentes dos seus dados de início de sessão da Trusted Shops.",
+        "text": "Estes diferem do seu login no Trusted Shops.",
         "title": "É novo aqui?"
       }
     },
-    "error": "Copie novamente ambos os valores do Centro de Controlo. O Client ID ou o Client Secret não corresponde.",
+    "error": "Copie ambos os valores novamente do Centro de Controle. O ID do cliente ou o segredo do cliente não correspondem.",
     "integrationGuide": {
       "text": "Como ligar a sua loja",
       "url": "https://help.etrusted.com/hc/pt/articles/4905016318237"
@@ -480,34 +480,34 @@
       "text": "[%s]Ainda não é cliente?[%s]",
       "url_1": "https://booking.trustedshops.com"
     },
-    "secret": "Client Secret",
+    "secret": "Segredo do Cliente",
     "supporthelp": {
       "text": "[%s]Precisa de ajuda para criar a ID do Cliente e a Senha Secreta do Cliente?[%s]",
       "url_1": "mailto:members@trustedshops.com"
     },
     "title": "Bem-vindo à Integração fácil da Trusted Shops",
     "connect": {
-      "text": "Assim, poderá utilizar todas as funcionalidades da Trusted Shops diretamente no painel de {{shopSystemName}}.",
+      "text": "Isso permitirá que você use todos os recursos do Trusted Shops diretamente no seu painel {{shopSystemName}}.",
       "button": "Ligar agora",
-      "waiting": "A aguardar aprovação",
-      "waitingHint": "Aprove a ligação na janela da Trusted Shops que acabou de abrir.",
-      "windowNotShowing": "Não vê a janela?",
+      "waiting": "Aguardando aprovação",
+      "waitingHint": "Aprove a conexão na janela Lojas Confiáveis que acabou de abrir.",
+      "windowNotShowing": "Janela não aparece?",
       "openWindow": "Abrir janela",
       "manual": "Introduzir credenciais manualmente",
-      "retry": "Tentar novamente",
+      "retry": "Tente novamente",
       "finishing": {
-        "title": "Quase concluído",
-        "text": "A sua loja está a concluir a ligação."
+        "title": "Quase pronto",
+        "text": "A sua loja está a terminar a ligação."
       },
       "popupBlocked": {
-        "title": "Permita pop-ups nesta página",
-        "text": "O seu navegador bloqueou a janela do Centro de Controlo. Permita pop-ups na barra de endereço e tente novamente.",
-        "hint": "Não pode permitir pop-ups?"
+        "title": "Permitir pop-ups para esta página",
+        "text": "O seu browser bloqueou a janela do Centro de Controlo. Permita pop-ups na barra de endereços e tente novamente.",
+        "hint": "Não é possível permitir pop-ups?"
       },
       "closed": {
-        "title": "Ligue novamente a sua loja",
-        "text": "A janela do Centro de Controlo fechou antes de a sua loja ficar ligada. Tente novamente quando estiver pronto.",
-        "hint": "Continua sem funcionar?"
+        "title": "Ligue a sua loja novamente",
+        "text": "A janela do Centro de Controlo fechou antes de a sua loja estar ligada. Tente novamente quando estiver pronto.",
+        "hint": "Ainda não está a funcionar?"
       },
       "accessDenied": {
         "title": "Ligue novamente a sua loja",
@@ -518,23 +518,23 @@
         "text": "Ocorreu um erro do nosso lado. Tente novamente dentro de momentos."
       },
       "credentialsRejected": {
-        "title": "Ligue novamente a sua loja",
-        "text": "As credenciais que a sua loja usava foram eliminadas no Centro de Controlo. Ligue-a novamente para restabelecer a ligação."
+        "title": "Ligue a sua loja novamente",
+        "text": "As credenciais utilizadas pela sua loja foram eliminadas no Centro de Controlo. Ligue novamente para restaurar a ligação."
       },
       "disconnected": {
         "title": "Loja desligada",
-        "text": "A sua loja já não está ligada. Pode voltar a ligá-la a qualquer momento."
+        "text": "A sua loja já não está ligada. Pode ligá-lo novamente a qualquer momento."
       }
     },
     "manual": {
       "title": "Introduzir credenciais manualmente",
-      "text": "Obtenha as credenciais do plugin no Centro de Controlo. Depois copie o Client ID e o Client Secret para os campos abaixo.",
+      "text": "Obtenha as credenciais do seu plugin no Centro de Controlo. Em seguida, copie o ID do cliente e o segredo do cliente nos campos abaixo.",
       "getCredentials": "Obter credenciais",
       "clientIdPlaceholder": "Cole o seu Client ID",
       "secretPlaceholder": "Cole o seu Client Secret",
       "back": "Voltar",
-      "connecting": "A ligar",
-      "emptyError": "Introduza o Client ID e o Client Secret."
+      "connecting": "Ligar",
+      "emptyError": "Introduza o ID do Cliente e o Segredo do Cliente."
     }
   },
   "channelSelect": {

@@ -458,56 +458,56 @@
     "button": {
       "submit": "Koppelen"
     },
-    "client": "Client ID",
+    "client": "Client-ID",
     "credentials": {
       "connect": {
-        "title": "Koppel je winkel"
+        "title": "Koppel je webshop"
       },
       "help": {
         "button": {
           "text": "Zoek je Client ID en Client Secret in het [%s]Trusted Shops-controlecentrum[%s]",
           "url": "https://app.etrusted.[STAGE]/settings/sso-clients"
         },
-        "text": "Deze zijn anders dan je Trusted Shops-login.",
+        "text": "Deze gegevens zijn niet hetzelfde als je Trusted Shops-login.",
         "title": "Ben je hier nieuw?"
       }
     },
-    "error": "Kopieer beide waarden opnieuw uit het controlecentrum. De Client ID of het Client Secret klopt niet.",
+    "error": "Kopieer beide waarden opnieuw vanuit het controlecentrum. De client-ID of het clientgeheim komt niet overeen.",
     "integrationGuide": {
-      "text": "Zo koppel je je winkel",
+      "text": "Instructies voor koppeling met je webshop",
       "url": "https://help.etrusted.com/hc/nl/articles/4905016318237"
     },
     "salesLink": {
       "text": "[%s]Ben je nog lid?[%s]",
       "url_1": "https://booking.trustedshops.com"
     },
-    "secret": "Client Secret",
+    "secret": "Clientgeheim",
     "supporthelp": {
       "text": "[%s]Hulp nodig bij het aanmaken van de Client ID en Client Secret?[%s]",
       "url_1": "mailto:members@trustedshops.com"
     },
     "title": "Welkom bij Trusted Shops Easy Integration",
     "connect": {
-      "text": "Zo kun je alle functies van Trusted Shops direct in je {{shopSystemName}}-dashboard gebruiken.",
+      "text": "Zo kan je alle functies van Trusted Shops rechtstreeks gebruiken vanuit je {{shopSystemName}}-dashboard.",
       "button": "Nu koppelen",
       "waiting": "Wachten op goedkeuring",
-      "waitingHint": "Keur de koppeling goed in het Trusted Shops-venster dat net is geopend.",
-      "windowNotShowing": "Zie je het venster niet?",
+      "waitingHint": "Keur de koppeling goed in het venster van Trusted Shops dat net is geopend.",
+      "windowNotShowing": "Wordt het venster niet weergegeven?",
       "openWindow": "Venster openen",
       "manual": "Inloggegevens handmatig invoeren",
       "retry": "Opnieuw proberen",
       "finishing": {
         "title": "Bijna klaar",
-        "text": "Je winkel rondt de koppeling af."
+        "text": "Je shop is bezig met het opzetten van de koppeling."
       },
       "popupBlocked": {
-        "title": "Sta pop-ups toe voor deze pagina",
+        "title": "Pop-ups voor deze pagina toestaan",
         "text": "Je browser heeft het venster van het controlecentrum geblokkeerd. Sta pop-ups toe in de adresbalk en probeer het opnieuw.",
         "hint": "Kun je geen pop-ups toestaan?"
       },
       "closed": {
-        "title": "Koppel je winkel opnieuw",
-        "text": "Het venster van het controlecentrum is gesloten voordat je winkel was gekoppeld. Probeer het opnieuw wanneer je klaar bent.",
+        "title": "Koppel je shop opnieuw",
+        "text": "Het venster van het controlecentrum is gesloten voordat je shop is gekoppeld. Probeer het opnieuw als je klaar bent.",
         "hint": "Werkt het nog steeds niet?"
       },
       "accessDenied": {
@@ -519,23 +519,23 @@
         "text": "Er is bij ons iets misgegaan. Probeer het zo opnieuw."
       },
       "credentialsRejected": {
-        "title": "Koppel je winkel opnieuw",
-        "text": "De inloggegevens van je winkel zijn verwijderd in het controlecentrum. Koppel opnieuw om de verbinding te herstellen."
+        "title": "Koppel je shop opnieuw",
+        "text": "De inloggegevens die je shop heeft gebruikt, zijn verwijderd in het controlecentrum. Voer het koppelingsproces opnieuw uit om de koppeling te herstellen."
       },
       "disconnected": {
-        "title": "Winkel ontkoppeld",
-        "text": "Je winkel is niet meer gekoppeld. Je kunt hem op elk moment opnieuw koppelen."
+        "title": "Koppeling met shop opgeheven",
+        "text": "Je shop is niet langer gekoppeld. Je kunt de koppeling op elk moment weer opnieuw instellen."
       }
     },
     "manual": {
       "title": "Inloggegevens handmatig invoeren",
-      "text": "Haal je plugin-inloggegevens op in het controlecentrum. Kopieer daarna de Client ID en het Client Secret naar de velden hieronder.",
+      "text": "Haal je inloggegevens voor plug-ins op in het controlecentrum. Kopieer vervolgens de client-ID en het clientgeheim naar de onderstaande velden.",
       "getCredentials": "Inloggegevens ophalen",
       "clientIdPlaceholder": "Plak je Client ID",
       "secretPlaceholder": "Plak je Client Secret",
       "back": "Terug",
       "connecting": "Bezig met koppelen",
-      "emptyError": "Vul zowel de Client ID als het Client Secret in."
+      "emptyError": "Voer zowel de client-ID als het clientgeheim in."
     }
   },
   "channelSelect": {
@@ -554,7 +554,7 @@
       "submit": "Wijzigingen opslaan"
     },
     "copyright": {
-      "text": "© [YEAR] Trusted Shops SE. Alle rechten voorbehouden. [%s]Colofon & gegevensbescherming[%s]",
+      "text": "© [YEAR] Trusted Shops SE. Alle rechten voorbehouden. [%s]Impressum en gegevensprivacy[%s]",
       "url_1": "https://www.trustedshops.nl/juridische-informatie/"
     },
     "help": {

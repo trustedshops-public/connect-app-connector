@@ -458,7 +458,7 @@
     "button": {
       "submit": "Conectar"
     },
-    "client": "Client ID",
+    "client": "ID de cliente",
     "credentials": {
       "connect": {
         "title": "Conecta tu tienda"
@@ -468,11 +468,11 @@
           "text": "Consulta tu Client ID y tu Client Secret en el [%s]Centro de Control de Trusted Shops[%s]",
           "url": "https://app.etrusted.[STAGE]/settings/sso-clients"
         },
-        "text": "Son distintas de tus datos de inicio de sesión de Trusted Shops.",
+        "text": "Estas credenciales son distintas de tus datos de acceso a Trusted Shops.",
         "title": "¿Es la primera vez que estás aquí?"
       }
     },
-    "error": "Vuelve a copiar ambos valores del Centro de Control. El Client ID o el Client Secret no coinciden.",
+    "error": "Vuelve a copiar ambos valores desde el Centro de Control. El ID de cliente o la clave secreta de cliente no son correctos.",
     "integrationGuide": {
       "text": "Cómo conectar tu tienda",
       "url": "https://help.etrusted.com/hc/es/articles/4905016318237"
@@ -481,33 +481,33 @@
       "text": "[%s]¿Todavía no eres cliente?[%s]",
       "url_1": "https://booking.trustedshops.com"
     },
-    "secret": "Client Secret",
+    "secret": "Clave secreta de cliente",
     "supporthelp": {
       "text": "[%s]¿Necesitas ayuda para crear el ID de cliente y la contraseña de cliente?[%s]",
       "url_1": "mailto:members@trustedshops.com"
     },
     "title": "¡Te damos la bienvenida a Integración sencilla de Trusted Shops!",
     "connect": {
-      "text": "Así podrás usar todas las funciones de Trusted Shops directamente en tu panel de {{shopSystemName}}.",
+      "text": "Así podrás utilizar todas las funcionalidades de Trusted Shops directamente desde el panel de control de {{shopSystemName}}.",
       "button": "Conectar ahora",
-      "waiting": "Esperando aprobación",
-      "waitingHint": "Aprueba la conexión en la ventana de Trusted Shops que se acaba de abrir.",
-      "windowNotShowing": "¿No ves la ventana?",
+      "waiting": "Pendiente de aprobación",
+      "waitingHint": "Autoriza la conexión en la ventana de Trusted Shops que acaba de abrirse.",
+      "windowNotShowing": "¿No aparece la ventana?",
       "openWindow": "Abrir ventana",
-      "manual": "Introducir credenciales manualmente",
-      "retry": "Volver a intentarlo",
+      "manual": "Introducir las credenciales manualmente",
+      "retry": "Volver a intentar",
       "finishing": {
-        "title": "Casi listo",
-        "text": "Tu tienda está terminando la conexión."
+        "title": "Ya casi está",
+        "text": "Tu tienda está completando la conexión."
       },
       "popupBlocked": {
-        "title": "Permite las ventanas emergentes en esta página",
-        "text": "Tu navegador ha bloqueado la ventana del Centro de Control. Permite las ventanas emergentes en la barra de direcciones y vuelve a intentarlo.",
-        "hint": "¿No puedes permitir ventanas emergentes?"
+        "title": "Permitir las ventanas emergentes en esta página",
+        "text": "Tu navegador bloqueó la ventana del Centro de control. Permite las ventanas emergentes desde la barra de direcciones y vuelve a intentarlo.",
+        "hint": "¿No puedes permitir las ventanas emergentes?"
       },
       "closed": {
         "title": "Vuelve a conectar tu tienda",
-        "text": "La ventana del Centro de Control se cerró antes de conectar tu tienda. Vuelve a intentarlo cuando quieras.",
+        "text": "La ventana del Centro de Control se ha cerrado antes de que se completara la conexión de tu tienda. Vuelve a intentarlo cuando quieras.",
         "hint": "¿Sigue sin funcionar?"
       },
       "accessDenied": {
@@ -520,7 +520,7 @@
       },
       "credentialsRejected": {
         "title": "Vuelve a conectar tu tienda",
-        "text": "Las credenciales que usaba tu tienda se eliminaron en el Centro de Control. Vuelve a conectarla para restablecer la conexión."
+        "text": "Las credenciales que utilizaba tu tienda se han eliminado del Centro de Control. Vuelve a conectar tu tienda para restablecer la conexión."
       },
       "disconnected": {
         "title": "Tienda desconectada",
@@ -528,14 +528,14 @@
       }
     },
     "manual": {
-      "title": "Introducir credenciales manualmente",
-      "text": "Obtén las credenciales del plugin en el Centro de Control. Después copia el Client ID y el Client Secret en los campos de abajo.",
+      "title": "Introducir las credenciales manualmente",
+      "text": "Obtén las credenciales de tu plugin en el Centro de Control. A continuación, copia el ID de cliente y la clave secreta de cliente en los campos de abajo.",
       "getCredentials": "Obtener credenciales",
       "clientIdPlaceholder": "Pega tu Client ID",
       "secretPlaceholder": "Pega tu Client Secret",
-      "back": "Atrás",
+      "back": "Volver",
       "connecting": "Conectando",
-      "emptyError": "Introduce el Client ID y el Client Secret."
+      "emptyError": "Introduce el ID de cliente y la clave secreta de cliente."
     }
   },
   "channelSelect": {
@@ -554,7 +554,7 @@
       "submit": "Guardar cambios"
     },
     "copyright": {
-      "text": "© [YEAR] Trusted Shops SE. Reservados todos los derechos. [%s]Aviso legal y protección de datos[%s]",
+      "text": "© [YEAR] Trusted Shops SE. Todos los derechos reservados. [%s]Aviso legal y protección de datos[%s]",
       "url_1": "https://www.trustedshops.es/aviso-legal/"
     },
     "help": {
