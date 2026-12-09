@@ -5,8 +5,6 @@ import {
   cancelConnect,
   connectFailureOf,
   connectWithControlCenter as openControlCenterConnect,
-  shopUrlOf,
-  takeRedirectResult,
 } from '@/authentication/connectFlow'
 import { dispatchAction, EVENTS } from '@/eventsLib'
 import { getSecondsNow } from '@/helpers'
@@ -22,9 +20,15 @@ const initialState: IAuthState = {
   isRelogin: false,
   isConnecting: false,
   isConnectFinishing: false,
+  isConnectSavePending: false,
   connectError: null,
   connectNotice: null,
 }
+
+// The base layer's answer when a hosted app refuses to store one-click
+// credentials because its shop isn't one of the account's eTrusted channels.
+// To be agreed with the hosted apps; any other failed save counts as failed.
+const SAVE_REJECTED_NOT_ALLOWED = 'shop_not_allowed'
 
 // The token endpoint answers a deleted or unknown client with 400 or 401.
 const isRejectedClient = (status: Nullable<number>): boolean => status === 400 || status === 401
@@ -54,29 +58,6 @@ export const authStore = (set: SetState<AppStore>, get: GetState<AppStore>): IAu
     dispatchAction({ action: EVENTS.GET_CREDENTIALS_PROVIDED, payload: null })
   },
   setUser: async () => {
-    // Back from a "Connect with Trusted Shops" redirect: log in with the new
-    // credentials instead of the stored ones.
-    const redirectResult = takeRedirectResult()
-    if (redirectResult) {
-      set(store => ({
-        auth: { ...store.auth, isAuthLoading: true, isConnectFinishing: true, connectError: null },
-      }))
-      try {
-        await get().signIn(await redirectResult)
-        set(store => ({
-          auth: {
-            ...store.auth,
-            isConnectFinishing: false,
-            connectError: store.auth.isAuthenticated ? null : 'failed',
-          },
-        }))
-        return
-      } catch (error) {
-        set(store => ({
-          auth: { ...store.auth, isConnectFinishing: false, connectError: connectFailureOf(error) },
-        }))
-      }
-    }
     const user = get().auth.user
     if (user && user.access_token) {
       set(store => ({
@@ -127,14 +108,12 @@ export const authStore = (set: SetState<AppStore>, get: GetState<AppStore>): IAu
     const { nameOfSystem, versionNumberOfSystem } = infoOfSystem
     // Opens the Control Center popup synchronously, inside the click that
     // called this action; the browser blocks popups opened after an await.
-    const connecting = openControlCenterConnect(
-      { nameOfSystem, versionNumberOfSystem, shopUrl: shopUrlOf(infoOfSystem) },
-      () => set(store => ({ auth: { ...store.auth, isConnectFinishing: true } })),
-    )
+    const connecting = openControlCenterConnect({ nameOfSystem, versionNumberOfSystem })
     set(store => ({
       auth: {
         ...store.auth,
         isConnecting: true,
+        isConnectSavePending: false,
         connectError: null,
         connectNotice: null,
         isAuthFailed: false,
@@ -142,13 +121,23 @@ export const authStore = (set: SetState<AppStore>, get: GetState<AppStore>): IAu
     }))
     try {
       const credentials = await connecting
-      set(store => ({ auth: { ...store.auth, isConnecting: false } }))
+      // Until the base layer confirms the save (onCredentialsSaveResult), a
+      // hosted app may still refuse the credentials.
+      set(store => ({
+        auth: {
+          ...store.auth,
+          isConnecting: false,
+          isConnectFinishing: true,
+          isConnectSavePending: true,
+        },
+      }))
       await get().signIn(credentials)
       set(store => ({
         auth: {
           ...store.auth,
           isConnectFinishing: false,
-          connectError: store.auth.isAuthenticated ? null : 'failed',
+          isConnectSavePending: store.auth.isAuthenticated && store.auth.isConnectSavePending,
+          connectError: store.auth.isAuthenticated ? null : store.auth.connectError ?? 'failed',
         },
       }))
     } catch (error) {
@@ -165,6 +154,27 @@ export const authStore = (set: SetState<AppStore>, get: GetState<AppStore>): IAu
   },
   cancelConnectWithControlCenter: () => {
     cancelConnect()
+  },
+  // The base layer's NOTIFICATION for SAVE_CREDENTIALS. After a one-click
+  // connect, a failed save means the shop doesn't keep the credentials (a
+  // hosted app refuses them for a shop that isn't one of the account's
+  // channels), so the connector must not stay signed in with them. Handled on
+  // the next tick, so that a base layer answering synchronously can't be
+  // overtaken by signIn() finishing its sign-in.
+  onCredentialsSaveResult: (status: string, message?: string) => {
+    setTimeout(() => {
+      if (!get().auth.isConnectSavePending) return
+      set(store => ({ auth: { ...store.auth, isConnectSavePending: false } }))
+      if (status !== 'error') return
+      get().logout()
+      set(store => ({
+        auth: {
+          ...store.auth,
+          isConnectFinishing: false,
+          connectError: message === SAVE_REJECTED_NOT_ALLOWED ? 'not_allowed' : 'failed',
+        },
+      }))
+    }, 0)
   },
   refresh: async (request: IAuthRequest) => {
     const infoOfSystem = get().infoState.infoOfSystem
@@ -209,6 +219,7 @@ export const authStore = (set: SetState<AppStore>, get: GetState<AppStore>): IAu
         isAuthenticated: false,
         isAuthLoading: false,
         isAuthFailed: false,
+        isConnectSavePending: false,
         connectNotice: notice ?? store.auth.connectNotice,
         user: null,
       },

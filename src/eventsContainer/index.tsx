@@ -24,6 +24,7 @@ const EventsContainer: FC<{ children: VNode }> = ({ children }) => {
     refresh,
     setIsAuthLoading,
     logout,
+    onCredentialsSaveResult,
     getWidgetsFromBL,
     getWidgetLocation,
     setAvailableProductIds,
@@ -123,6 +124,9 @@ const EventsContainer: FC<{ children: VNode }> = ({ children }) => {
         const isNotifi = event.payload.event
           ? (Object.values(EVENTS) as string[]).includes(event.payload?.event)
           : false
+        if (event.payload?.event === EVENTS.SAVE_CREDENTIALS) {
+          onCredentialsSaveResult(String(event.payload.status), event.payload.message)
+        }
         if (isNotifi) {
           addInToastList({
             event: event.payload.event || '',
