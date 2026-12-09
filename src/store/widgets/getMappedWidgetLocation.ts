@@ -18,6 +18,7 @@ export const getMappedWidgetLocation = (
         availableForType: findedLocation?.availableForType || [
           TypeReview.service,
           TypeReview.product,
+          TypeReview.checkout,
         ],
       }
     })
