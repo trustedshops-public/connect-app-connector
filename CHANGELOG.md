@@ -1,3 +1,27 @@
+## [1.27.0](https://github.com/trustedshops-public/connect-app-connector/compare/1.26.0...1.27.0) (2026-12-09)
+
+
+### Features
+
+* check the connect status only once the popup has closed ([ed11cfe](https://github.com/trustedshops-public/connect-app-connector/commit/ed11cfe9b9ef1ac819b3a41788acab0caa6910df))
+* connect the shop with Trusted Shops from the login page ([3b14d26](https://github.com/trustedshops-public/connect-app-connector/commit/3b14d2610219b2201175e4f9a85f6d50f21d97fc))
+* connect through the backend's SSO client sessions ([7c1231e](https://github.com/trustedshops-public/connect-app-connector/commit/7c1231eb534421c64614b7d27b34e4eafa182865))
+* follow the One-Click Connect copy from Figma ([b293e82](https://github.com/trustedshops-public/connect-app-connector/commit/b293e8205450d2a57b500c8fc2a0553b6e5f5c74))
+* follow the One-Click Connect journey on the connect page ([4175d4c](https://github.com/trustedshops-public/connect-app-connector/commit/4175d4c6942473d9a7c57c49a118e6ea6edb14b8))
+* link the manual credentials form to the plugin connections page ([b8142ac](https://github.com/trustedshops-public/connect-app-connector/commit/b8142acac65d1783be759c5429d43aecd1eba6da))
+* redeem through connect-middleware's /sso-clients routes ([9538d3c](https://github.com/trustedshops-public/connect-app-connector/commit/9538d3cb549419748e194fd3d068242d776ea1e0))
+* send the shop's address and stop waiting when the popup cancels ([e8437ad](https://github.com/trustedshops-public/connect-app-connector/commit/e8437adee60c4bc81ac915104ebb0d1c566d0f65))
+* take the shop's address from the admin that embeds the app ([1da26cb](https://github.com/trustedshops-public/connect-app-connector/commit/1da26cbea8a43f794436982b949311a624f41593))
+
+
+### Bug Fixes
+
+* go straight to the manual form and keep the credentials out of autofill ([7a36b01](https://github.com/trustedshops-public/connect-app-connector/commit/7a36b010946d66675d4b700905b960b45c638229))
+* only hand one-click credentials to the page that asked ([297f53c](https://github.com/trustedshops-public/connect-app-connector/commit/297f53c103d205b30012220077793ffeccf398af))
+* restore the UX team's translations the Phrase sync overwrote ([c87fa1e](https://github.com/trustedshops-public/connect-app-connector/commit/c87fa1eefa426c65020c81123baec283644d5ee9)), closes [#311](https://github.com/trustedshops-public/connect-app-connector/issues/311)
+* send the connect request's state as connect_state ([c526e92](https://github.com/trustedshops-public/connect-app-connector/commit/c526e927fd3e8e3f24eb2cb071ee8fda02b95343))
+* show which credential field is empty instead of doing nothing ([4360040](https://github.com/trustedshops-public/connect-app-connector/commit/4360040a3eec3c2c4597f74fbe9d3bd5aa7a4d28))
+
 ## [1.26.0](https://github.com/trustedshops-public/connect-app-connector/compare/1.25.1...1.26.0) (2026-11-23)
 
 
