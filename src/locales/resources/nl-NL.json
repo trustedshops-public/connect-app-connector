@@ -17,6 +17,7 @@
       "product": {
         "description": {
           "text": "Wanneer je productbeoordelingen als extra feature hebt besteld, kun je deze ook verzamelen. Zet hiervoor de schuifregelaar op actief. \nMaken productbeoordelingen nog geen deel uit van je contract?  Dan kun [%s]je deze productbeoordelingen nu toevoegen[%s].",
+          "url": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam",
           "url_1": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam"
         },
         "help": {
@@ -45,6 +46,7 @@
             "2": {
               "description": {
                 "text": "Log in op je [%s]eTrusted-account[%s] en upload het CSV-bestand. Meer informatie vind je op ‘[%s]Handmatige beoordelingsverzoeken verzenden[%s]‘.",
+                "url": "https://app.etrusted.[STAGE]",
                 "url_1": "https://app.etrusted.[STAGE]",
                 "url_2": "https://help.etrusted.com/hc/nl/articles/360025038111-Wat-is-de-Review-Collector-"
               },
@@ -68,6 +70,7 @@
           "notUse": {
             "note": {
               "text": "Opgelet: beoordelingsverzoeken worden verzonden zoals jij ze in het <[%s]eTrusted Controlecentrum[%s] hebt ingesteld. Hierbij wordt met de activeringsdatum van de verzendvertraging (geschatte leverdatum) geen rekening gehouden. ",
+              "url": "https://app.etrusted.[STAGE]",
               "url_1": "https://app.etrusted.[STAGE]"
             },
             "text": "Gebruik de geschatte leverdatum niet om beoordelingsverzoeken te verzenden."
@@ -82,6 +85,7 @@
             "text": "[%b]Gebruik de bestelstatus 'Verzonden'[%b] om beoordelingsverzoeken te versturen.",
             "warning": {
               "text": "Voordat je deze optie gebruikt, moet je volgens [%s]Art. 7 AVG[%s] toestemming van je klanten hebben. Meer informatie vind je in het [%s]eTrusted Helpcenter[%s].",
+              "url": "https://gdprinfo.eu/nl/nl-article-7",
               "url_1": "https://gdprinfo.eu/nl/nl-article-7",
               "url_2": "https://help.etrusted.com/hc/nl/articles/360025759231-Toestemming-voor-beoordelingsverzoeken"
             }
@@ -95,6 +99,7 @@
           "use": {
             "note": {
               "text": "Opgelet: Wanneer je in jouw [%s]eTrusted Controlecentrum[%s] een verzendvertraging hebt ingesteld, wordt deze verzendvertraging geactiveerd zodra de geschatte leverdatum is bereikt.",
+              "url": "https://app.etrusted.[STAGE]",
               "url_1": "https://app.etrusted.[STAGE]"
             },
             "text": "Gebruik de verwachte leveringsdatum om beoordelingsverzoeken te verzenden. "
@@ -117,6 +122,7 @@
         "success": {
           "delay": {
             "text": "Standaard worden uw je uitnodigingen voor beoordelingen reviews verzonden met een geoptimaliseerde vertraging op basis van de gegevens van Trusted Shops. U Je kunt dit wijzigen in het [%s]Control Center[%s].",
+            "url": "https://app.etrusted.[STAGE]",
             "url_1": "https://app.etrusted.[STAGE]"
           }
         },
@@ -127,6 +133,7 @@
         },
         "upgradedescription": {
           "text": "Als je nog geen productreviews hebt geboekt, [%s]neem dan contact op met ons verkoopteam[%s] om te upgraden",
+          "url": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam",
           "url_1": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam"
         }
       },
@@ -419,6 +426,7 @@
       "popup": {
         "submit": {
           "text": "Naar het controlecentrum",
+          "url": "https://app.etrusted.[STAGE]/etrusted/marketing/widget-library",
           "url_1": "https://app.etrusted.[STAGE]/etrusted/marketing/widget-library"
         },
         "text": "Voltooi de configuratie van je widgets via de widget-bibliotheek in het Trusted Shops-controlecentrum. Klik op \"Configureren\" voor je gekozen widget en kom terug naar deze pagina om de widget te plaatsen.",
@@ -459,36 +467,96 @@
       "submit": "Koppelen"
     },
     "client": "Client ID",
+    "connect": {
+      "accessDenied": {
+        "text": "De koppeling is geannuleerd in het controlecentrum. Probeer het opnieuw wanneer je klaar bent.",
+        "title": "Koppel je winkel opnieuw"
+      },
+      "button": "Nu koppelen",
+      "closed": {
+        "hint": "Werkt het nog steeds niet?",
+        "text": "Het venster van het controlecentrum is gesloten voordat je winkel was gekoppeld. Probeer het opnieuw wanneer je klaar bent.",
+        "title": "Koppel je winkel opnieuw"
+      },
+      "connected": {
+        "text": "Trusted Shops is nu gekoppeld aan {{domain}}.",
+        "title": "Shop verbonden"
+      },
+      "credentialsRejected": {
+        "text": "De inloggegevens van je winkel zijn verwijderd in het controlecentrum. Koppel opnieuw om de verbinding te herstellen.",
+        "title": "Koppel je winkel opnieuw"
+      },
+      "disconnected": {
+        "text": "Je winkel is niet meer gekoppeld. Je kunt hem op elk moment opnieuw koppelen.",
+        "title": "Winkel ontkoppeld"
+      },
+      "failed": {
+        "text": "Er is bij ons iets misgegaan. Probeer het zo opnieuw.",
+        "title": "Winkel niet gekoppeld"
+      },
+      "finishing": {
+        "text": "Je winkel rondt de koppeling af.",
+        "title": "Bijna klaar"
+      },
+      "manual": "Inloggegevens handmatig invoeren",
+      "openWindow": "Venster openen",
+      "popupBlocked": {
+        "hint": "Kun je geen pop-ups toestaan?",
+        "text": "Je browser heeft het venster van het controlecentrum geblokkeerd. Sta pop-ups toe in de adresbalk en probeer het opnieuw.",
+        "title": "Sta pop-ups toe voor deze pagina"
+      },
+      "retry": "Opnieuw proberen",
+      "text": "Zo kun je alle functies van Trusted Shops direct in je {{shopSystemName}}-dashboard gebruiken.",
+      "waiting": "Wachten op goedkeuring",
+      "waitingHint": "Keur de koppeling goed in het Trusted Shops-venster dat net is geopend.",
+      "windowNotShowing": "Zie je het venster niet?"
+    },
     "credentials": {
       "connect": {
-        "title": "Verbind je webshop met #trstd"
+        "title": "Koppel je winkel"
       },
       "help": {
         "button": {
           "text": "Zoek je Client ID en Client Secret in het [%s]Trusted Shops-controlecentrum[%s]",
           "url": "https://app.etrusted.[STAGE]/settings/sso-clients"
         },
-        "text": "Deze gegevens zijn niet hetzelfde als je Trusted Shops-aanmeldingsgegevens.",
+        "text": "Deze zijn anders dan je Trusted Shops-login.",
         "title": "Ben je hier nieuw?"
       }
     },
-    "error": "Foutmelding: zorg ervoor dat je de juiste Client Credentials gebruikt.",
+    "error": "Kopieer beide waarden opnieuw uit het controlecentrum. De Client ID of het Client Secret klopt niet.",
     "integrationGuide": {
-      "text": "Integratiehandleiding bekijken",
+      "text": "Zo koppel je je winkel",
       "url": "https://help.etrusted.com/hc/nl/articles/4905016318237"
+    },
+    "manual": {
+      "back": "Terug",
+      "clientIdPlaceholder": "Plak je Client ID",
+      "connecting": "Bezig met koppelen",
+      "emptyError": "Vul zowel de Client ID als het Client Secret in.",
+      "getCredentials": "Inloggegevens ophalen",
+      "secretPlaceholder": "Plak je Client Secret",
+      "text": "Haal je plugin-inloggegevens op in het controlecentrum. Kopieer daarna de Client ID en het Client Secret naar de velden hieronder.",
+      "title": "Inloggegevens handmatig invoeren"
     },
     "salesLink": {
       "text": "[%s]Ben je nog lid?[%s]",
+      "url": "https://booking.trustedshops.com",
       "url_1": "https://booking.trustedshops.com"
     },
     "secret": "Client Secret",
     "supporthelp": {
       "text": "[%s]Hulp nodig bij het aanmaken van de Client ID en Client Secret?[%s]",
+      "url": "mailto:members@trustedshops.com",
       "url_1": "mailto:members@trustedshops.com"
     },
     "title": "Welkom bij Trusted Shops Easy Integration"
   },
   "channelSelect": {
+    "done": {
+      "text": "Trusted Shops is nu gekoppeld aan {{domain}}.",
+      "title": "Alles geregeld!"
+    },
     "info": "Let op: je kunt je keuze op elk gewenst moment in de instellingen bewerken",
     "submit": "Kanaaltoewijzing bevestigen",
     "titel": "Wijs je kanalen toe aan #trstd",
@@ -505,6 +573,7 @@
     },
     "copyright": {
       "text": "© [YEAR] Trusted Shops SE. Alle rechten voorbehouden. [%s]Colofon & gegevensbescherming[%s]",
+      "url": "https://www.trustedshops.nl/juridische-informatie/",
       "url_1": "https://www.trustedshops.nl/juridische-informatie/"
     },
     "help": {

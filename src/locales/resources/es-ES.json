@@ -17,6 +17,7 @@
       "product": {
         "description": {
           "text": "Si ya has contratado valoraciones de productos como función adicional, también puedes recopilarlas. Para ello, mueve el control deslizante a \"Activo\". \n¿No están aún incluidas las valoraciones de productos en tu contrato?  Entonces [%s]contrata valoraciones de productos[%s] ahora.",
+          "url": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam",
           "url_1": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam"
         },
         "help": {
@@ -45,6 +46,7 @@
             "2": {
               "description": {
                 "text": "Inicia sesión en tu [%s]cuenta eTrusted[%s] y carga el archivo CSV Encontrarás más información en \"[%s]Enviar invitaciones manuales[%s]\".",
+                "url": "https://app.etrusted.[STAGE]",
                 "url_1": "https://app.etrusted.[STAGE]",
                 "url_2": "https://help.etrusted.com/hc/es/articles/360025038111--Qu%C3%A9-es-el-Recopilador-de-valoraciones-"
               },
@@ -68,6 +70,7 @@
           "notUse": {
             "note": {
               "text": "Nota: Las invitaciones de valoración se enviarán de la manera que hayas configurado en el [%s]Centro de Control eTrusted[%s]. No se tendrá en cuenta la fecha de activación del retardo de envío (fecha de entrega estimada). ",
+              "url": "https://app.etrusted.[STAGE]",
               "url_1": "https://app.etrusted.[STAGE]"
             },
             "text": "No utilices la fecha de entrega estimada para enviar invitaciones de valoración."
@@ -82,6 +85,7 @@
             "text": "[%b]Utilizar el estado de pedido \"Enviado\"[%b] para enviar invitaciones de valoración.",
             "warning": {
               "text": "Antes de utilizar esta opción, obtén el consentimiento de tus clientes de acuerdo con el [%s]Art. 7 del RGPD[%s]. Encontrarás más información en el [%s]Centro de Ayuda de eTrusted[%s].",
+              "url": "https://gdprinfo.eu/es/es-article-7",
               "url_1": "https://gdprinfo.eu/es/es-article-7",
               "url_2": "https://help.etrusted.com/hc/es/articles/360025759231-Consentimiento-para-las-invitaciones-de-valoraci%C3%B3n"
             }
@@ -95,6 +99,7 @@
           "use": {
             "note": {
               "text": "Nota: Si has establecido un retardo de envío en tu [%s]Centro de Control eTrusted[%s], el retardo de envío se activará tan pronto como se alcance la fecha prevista.",
+              "url": "https://app.etrusted.[STAGE]",
               "url_1": "https://app.etrusted.[STAGE]"
             },
             "text": "Utiliza la fecha de entrega prevista para enviar invitaciones de valoración. "
@@ -117,6 +122,7 @@
         "success": {
           "delay": {
             "text": "Por defecto, sus invitaciones a revisión se enviarán con un retraso optimizado en función de los datos de Trusted Shops. Puede cambiar esto en el [%s]Centro de Control[%s].",
+            "url": "https://app.etrusted.[STAGE]",
             "url_1": "https://app.etrusted.[STAGE]"
           }
         },
@@ -127,6 +133,7 @@
         },
         "upgradedescription": {
           "text": "Si aún no ha reservado las revisiones de productos, [%s]póngase en contacto con nuestro equipo de ventas[%s] para actualizarlas.",
+          "url": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam",
           "url_1": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam"
         }
       },
@@ -419,6 +426,7 @@
       "popup": {
         "submit": {
           "text": "Ir al Centro de Control",
+          "url": "https://app.etrusted.[STAGE]/etrusted/marketing/widget-library",
           "url_1": "https://app.etrusted.[STAGE]/etrusted/marketing/widget-library"
         },
         "text": "Completa la configuración de tus widgets en la biblioteca de widgets, dentro del Centro de Control de Trusted Shops. Haz clic en «configurar» en el widget que quieras y luego vuelve a esta página para colocarlo.",
@@ -459,36 +467,96 @@
       "submit": "Conectar"
     },
     "client": "Client ID",
+    "connect": {
+      "accessDenied": {
+        "text": "La conexión se canceló en el Centro de Control. Vuelve a intentarlo cuando quieras.",
+        "title": "Vuelve a conectar tu tienda"
+      },
+      "button": "Conectar ahora",
+      "closed": {
+        "hint": "¿Sigue sin funcionar?",
+        "text": "La ventana del Centro de Control se cerró antes de conectar tu tienda. Vuelve a intentarlo cuando quieras.",
+        "title": "Vuelve a conectar tu tienda"
+      },
+      "connected": {
+        "text": "Trusted Shops ya está conectado a {{domain}}.",
+        "title": "Tienda conectada"
+      },
+      "credentialsRejected": {
+        "text": "Las credenciales que usaba tu tienda se eliminaron en el Centro de Control. Vuelve a conectarla para restablecer la conexión.",
+        "title": "Vuelve a conectar tu tienda"
+      },
+      "disconnected": {
+        "text": "Tu tienda ya no está conectada. Puedes volver a conectarla en cualquier momento.",
+        "title": "Tienda desconectada"
+      },
+      "failed": {
+        "text": "Algo ha fallado por nuestra parte. Vuelve a intentarlo en un momento.",
+        "title": "Tienda no conectada"
+      },
+      "finishing": {
+        "text": "Tu tienda está terminando la conexión.",
+        "title": "Casi listo"
+      },
+      "manual": "Introducir credenciales manualmente",
+      "openWindow": "Abrir ventana",
+      "popupBlocked": {
+        "hint": "¿No puedes permitir ventanas emergentes?",
+        "text": "Tu navegador ha bloqueado la ventana del Centro de Control. Permite las ventanas emergentes en la barra de direcciones y vuelve a intentarlo.",
+        "title": "Permite las ventanas emergentes en esta página"
+      },
+      "retry": "Volver a intentarlo",
+      "text": "Así podrás usar todas las funciones de Trusted Shops directamente en tu panel de {{shopSystemName}}.",
+      "waiting": "Esperando aprobación",
+      "waitingHint": "Aprueba la conexión en la ventana de Trusted Shops que se acaba de abrir.",
+      "windowNotShowing": "¿No ves la ventana?"
+    },
     "credentials": {
       "connect": {
-        "title": "Conecta tu tienda a #trstd"
+        "title": "Conecta tu tienda"
       },
       "help": {
         "button": {
           "text": "Consulta tu Client ID y tu Client Secret en el [%s]Centro de Control de Trusted Shops[%s]",
           "url": "https://app.etrusted.[STAGE]/settings/sso-clients"
         },
-        "text": "Son diferentes a tus credenciales de inicio de sesión de Trusted Shops.",
+        "text": "Son distintas de tus datos de inicio de sesión de Trusted Shops.",
         "title": "¿Es la primera vez que estás aquí?"
       }
     },
-    "error": "Error: Asegúrate de que estés utilizando las credenciales de cliente correctas.",
+    "error": "Vuelve a copiar ambos valores del Centro de Control. El Client ID o el Client Secret no coinciden.",
     "integrationGuide": {
-      "text": "Consultar la guía de integración",
+      "text": "Cómo conectar tu tienda",
       "url": "https://help.etrusted.com/hc/es/articles/4905016318237"
+    },
+    "manual": {
+      "back": "Atrás",
+      "clientIdPlaceholder": "Pega tu Client ID",
+      "connecting": "Conectando",
+      "emptyError": "Introduce el Client ID y el Client Secret.",
+      "getCredentials": "Obtener credenciales",
+      "secretPlaceholder": "Pega tu Client Secret",
+      "text": "Obtén las credenciales del plugin en el Centro de Control. Después copia el Client ID y el Client Secret en los campos de abajo.",
+      "title": "Introducir credenciales manualmente"
     },
     "salesLink": {
       "text": "[%s]¿Todavía no eres cliente?[%s]",
+      "url": "https://booking.trustedshops.com",
       "url_1": "https://booking.trustedshops.com"
     },
     "secret": "Client Secret",
     "supporthelp": {
       "text": "[%s]¿Necesitas ayuda para crear el ID de cliente y la contraseña de cliente?[%s]",
+      "url": "mailto:members@trustedshops.com",
       "url_1": "mailto:members@trustedshops.com"
     },
     "title": "¡Te damos la bienvenida a Integración sencilla de Trusted Shops!"
   },
   "channelSelect": {
+    "done": {
+      "text": "Trusted Shops ya está conectado a {{domain}}.",
+      "title": "¡Todo listo!"
+    },
     "info": "Nota: puedes modificar tu elección en cualquier momento desde los ajustes",
     "submit": "Confirmar asignación de canales",
     "titel": "Asigna tus canales a #trstd",
@@ -505,6 +573,7 @@
     },
     "copyright": {
       "text": "© [YEAR] Trusted Shops SE. Reservados todos los derechos. [%s]Aviso legal y protección de datos[%s]",
+      "url": "https://www.trustedshops.es/aviso-legal/",
       "url_1": "https://www.trustedshops.es/aviso-legal/"
     },
     "help": {

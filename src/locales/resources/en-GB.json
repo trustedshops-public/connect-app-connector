@@ -17,7 +17,6 @@
       "product": {
         "description": {
           "text": "If you have already booked Product Reviews as an extra feature, you are able to collect product reviews. To do so, move the slider to active. This way you can send Product Review invites to your customers. \n\nAre Product Reviews not yet part of your contract? Then [%s]book Product Reviews[%s] now.",
-          "url": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam",
           "url_1": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam"
         },
         "help": {
@@ -46,7 +45,6 @@
             "2": {
               "description": {
                 "text": "Login to your [%s]eTrusted account[%s] and upload the CSV file. For more details please check “[%s]Send manual invites[%s]”",
-                "url": "https://app.etrusted.[STAGE]",
                 "url_1": "https://app.etrusted.[STAGE]",
                 "url_2": "https://help.etrusted.com/hc/en-gb/articles/360025038111-How-can-I-manually-invite-customers-for-review-with-the-Review-Collector-"
               },
@@ -70,7 +68,6 @@
           "notUse": {
             "note": {
               "text": "Note: Review invites will be sent out as set up in your [%s]eTrusted Control Center[%s] without taking the Estimated Delivery Date into consideration.",
-              "url": "https://app.etrusted.[STAGE]",
               "url_1": "https://app.etrusted.[STAGE]"
             },
             "text": "Do not use Estimated Delivery date to send review invites."
@@ -85,7 +82,6 @@
             "text": "[%b]Use order status “Shipped”[%b] to send Review Invites.",
             "warning": {
               "text": "Before using this option, obtain consent from your customers according to [%s]Art. 7 GDPR[%s]. More information can be found in the [%s]eTrusted Help Centre[%s].",
-              "url": "https://gdprinfo.eu/en-article-7",
               "url_1": "https://gdprinfo.eu/en-article-7",
               "url_2": "https://help.etrusted.com/hc/en-gb/articles/360025759231-Consent-for-review-invites"
             }
@@ -99,7 +95,6 @@
           "use": {
             "note": {
               "text": "Note: If you have set a sending delay in your [%s]eTrusted Control Center[%s], the sending delay will be triggered once the Estimated Delivery Date has been reached.",
-              "url": "https://app.etrusted.[STAGE]",
               "url_1": "https://app.etrusted.[STAGE]"
             },
             "text": "Use Estimated Delivery Date to send Review Invites."
@@ -122,7 +117,6 @@
         "success": {
           "delay": {
             "text": "By default, your Review Invites will be sent out with an optimised delay based on Trusted Shops’ data. You can change this in the [%s]Control Centre[%s].",
-            "url": "https://app.etrusted.[STAGE]",
             "url_1": "https://app.etrusted.[STAGE]"
           }
         },
@@ -133,7 +127,6 @@
         },
         "upgradedescription": {
           "text": "If you haven't booked product reviews yet, [%s]contact our sales team[%s] to upgrade.",
-          "url": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam",
           "url_1": "https://www.trustedshops.com/tsb2b/sa/upgradeCenter.seam"
         }
       },
@@ -432,7 +425,6 @@
       "popup": {
         "submit": {
           "text": "Go to Control Centre",
-          "url": "https://app.etrusted.[STAGE]/etrusted/marketing/widget-library",
           "url_1": "https://app.etrusted.[STAGE]/etrusted/marketing/widget-library"
         },
         "text": "Finish setting up your widgets via the widgets library in the Trusted Shops Control Centre. Click \"configure\" for your chosen widget, then come back to this page to place the widget.",
@@ -473,38 +465,94 @@
       "submit": "Connect"
     },
     "client": "Client ID",
+    "connect": {
+      "accessDenied": {
+        "text": "The connection was cancelled in the Control Centre. Try again when you're ready.",
+        "title": "Connect your shop again"
+      },
+      "button": "Connect now",
+      "closed": {
+        "hint": "Still not working?",
+        "text": "The Control Centre window closed before your shop was connected. Try again when you're ready.",
+        "title": "Connect your shop again"
+      },
+      "connected": {
+        "text": "Trusted Shops is now connected to {{domain}}.",
+        "title": "Shop connected"
+      },
+      "credentialsRejected": {
+        "text": "The credentials your shop used were deleted in the Control Centre. Connect again to restore the connection.",
+        "title": "Connect your shop again"
+      },
+      "disconnected": {
+        "text": "Your shop is no longer connected. You can connect it again at any time.",
+        "title": "Shop disconnected"
+      },
+      "failed": {
+        "text": "Something went wrong on our side. Try again in a moment.",
+        "title": "Shop not connected"
+      },
+      "finishing": {
+        "text": "Your shop is finishing the connection.",
+        "title": "Almost done"
+      },
+      "manual": "Enter credentials manually",
+      "openWindow": "Open window",
+      "popupBlocked": {
+        "hint": "Can't allow pop-ups?",
+        "text": "Your browser blocked the Control Centre window. Allow pop-ups in the address bar, then try again.",
+        "title": "Allow pop-ups for this page"
+      },
+      "retry": "Try again",
+      "text": "This will enable you to use all Trusted Shops features directly in your {{shopSystemName}} dashboard.",
+      "waiting": "Waiting for approval",
+      "waitingHint": "Approve the connection in the Trusted Shops window that just opened.",
+      "windowNotShowing": "Window not showing?"
+    },
     "credentials": {
       "connect": {
-        "title": "Connect your shop to #trstd"
+        "title": "Connect your shop"
       },
       "help": {
         "button": {
           "text": "Find your Client ID & Secret in [%s]Trusted Shops' Control Centre[%s]",
           "url": "https://app.etrusted.[STAGE]/settings/sso-clients"
         },
-        "text": "These are different from your Trusted Shops login credentials",
+        "text": "These differ from your Trusted Shops login.",
         "title": "Are you new here?"
       }
     },
-    "error": "Error: make sure you are using the correct client credentials.",
+    "error": "Copy both values again from the Control Centre. The Client ID or Client Secret doesn't match.",
     "integrationGuide": {
-      "text": "View integration guide",
+      "text": "How to connect your shop",
       "url": "https://help.etrusted.com/hc/en-gb/articles/4905016318237"
+    },
+    "manual": {
+      "back": "Back",
+      "clientIdPlaceholder": "Paste your Client ID",
+      "connecting": "Connecting",
+      "emptyError": "Enter both the Client ID and the Client Secret.",
+      "getCredentials": "Get credentials",
+      "secretPlaceholder": "Paste your Client Secret",
+      "text": "Get your plugin credentials in the Control Centre. Then copy the Client ID and Client Secret into the fields below.",
+      "title": "Enter credentials manually"
     },
     "salesLink": {
       "text": "[%s]Not yet a customer?[%s]",
-      "url": "https://checkout.trustedshops.com",
       "url_1": "https://booking.trustedshops.com"
     },
     "secret": "Client Secret",
     "supporthelp": {
       "text": "[%s]Need help with creating the Client ID and Client Secret?[%s]",
-      "url": "mailto:members@trustedshops.com",
       "url_1": "mailto:members@trustedshops.com"
     },
     "title": "Welcome to Trusted Shops Easy Integration"
   },
   "channelSelect": {
+    "done": {
+      "text": "Trusted Shops is now connected to {{domain}}.",
+      "title": "All done!"
+    },
     "info": "Reviews and trust signals will appear on the correct website.You can update this anytime.",
     "submit": "Confirm channel mapping",
     "titel": "Map your channels to #trstd",
@@ -521,7 +569,6 @@
     },
     "copyright": {
       "text": "© [YEAR] Trusted Shops SE. All rights reserved. [%s]Imprint & data privacy[%s]",
-      "url": "https://www.trustedshops.co.uk/imprint/",
       "url_1": "https://www.trustedshops.co.uk/imprint/"
     },
     "help": {
