@@ -6,6 +6,8 @@ export enum TypeReview {
   checkout = 'Trusted Checkout',
 }
 
+export const CHECKOUT_CONFIRMATION_LOCATION_ID = 'wdg-loc-ccp'
+
 export const WIDGET_LOCATIONS: IWidgetLocation[] = [
   {
     id: 'wdg-loc-hp',
@@ -57,7 +59,7 @@ export const WIDGET_LOCATIONS: IWidgetLocation[] = [
     availableForType: [TypeReview.service, TypeReview.product, TypeReview.checkout],
   },
   {
-    id: 'wdg-loc-ccp',
+    id: CHECKOUT_CONFIRMATION_LOCATION_ID,
     name: 'Checkout confirmation',
     key: 'application_widgets_position_checkout_confirmation',
     availableForType: [TypeReview.checkout],
