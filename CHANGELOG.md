@@ -1,3 +1,11 @@
+## [1.28.0](https://github.com/trustedshops-public/connect-app-connector/compare/1.27.0...1.28.0) (2026-12-10)
+
+
+### Features
+
+* TPSCON-4793 offer every widget position to the Trusted Checkout widget ([9b2c3fc](https://github.com/trustedshops-public/connect-app-connector/commit/9b2c3fcc9c8e4378180a0584c1d89438e5bc3efe))
+* TPSCON-4793 show checkout confirmation first in the position dropdown ([265633a](https://github.com/trustedshops-public/connect-app-connector/commit/265633a940c05ca9f0bcc3ea86fcf450f8d97e5b))
+
 ## [1.27.0](https://github.com/trustedshops-public/connect-app-connector/compare/1.26.0...1.27.0) (2026-12-09)
 
 
