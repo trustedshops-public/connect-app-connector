@@ -18,6 +18,7 @@ import { IWidgetsChildren } from '@/baseLayers/types'
 import { DASHBOARD_KEYS } from '@/locales/types'
 import { IWidgetApi, IWidgetLocation } from '@/store/widgets/types'
 import useStore from '@/store/useStore'
+import { CHECKOUT_CONFIRMATION_LOCATION_ID } from '@/store/widgets/widgtLocationConfig'
 
 export enum Content {
   product_star = 'Product reviews',
@@ -111,10 +112,16 @@ const WidgetRow: FC<Props> = ({
   useEffect(() => {
     if (!widget || !widgetLocation) return
 
-    const location = widgetLocation.filter(
-      loc =>
-        !loc.availableForType || loc.availableForType?.includes(Content[widget.applicationType])
-    )
+    const isCheckoutConfirmation = (loc: IWidgetLocation) =>
+      loc.id === CHECKOUT_CONFIRMATION_LOCATION_ID ? 1 : 0
+
+    // Checkout confirmation goes first; the other positions keep the base layer's order.
+    const location = widgetLocation
+      .filter(
+        loc =>
+          !loc.availableForType || loc.availableForType?.includes(Content[widget.applicationType]),
+      )
+      .sort((a, b) => isCheckoutConfirmation(b) - isCheckoutConfirmation(a))
 
     setLocationForThisWidget(location)
   }, [widgetLocation, widget])
