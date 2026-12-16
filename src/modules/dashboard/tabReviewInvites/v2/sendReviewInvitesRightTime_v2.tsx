@@ -54,6 +54,22 @@ const SendReviewInvitesRightTime: FC<Props> = ({
     (selectedReviews && selectedReviews?.product?.name !== CHECKOUT_TYPE) ||
     selectedReviews?.service?.name !== CHECKOUT_TYPE
 
+  const serviceId = selectedReviews?.service?.ID?.toString()
+  const productId = selectedReviews?.product?.ID?.toString()
+
+  // A status can be picked for one review type only if it is checkout, already the other
+  // type's status, or the other type is on checkout.
+  const isStatusLocked = (statusId?: string, otherSelectedId?: string) =>
+    statusId !== otherSelectedId && statusId !== CHECKOUT_TYPE && otherSelectedId !== CHECKOUT_TYPE
+
+  // Selectable statuses first, locked ones after; the sort is stable, so checkout stays on top.
+  const sortSelectableFirst = (otherSelectedId?: string) =>
+    [...availableOrderStatusesAction].sort(
+      (a, b) =>
+        Number(isStatusLocked(a?.ID?.toString(), otherSelectedId)) -
+        Number(isStatusLocked(b?.ID?.toString(), otherSelectedId)),
+    )
+
   function capitalizeFirstLetter(str: string) {
     return str.charAt(0).toUpperCase() + str.slice(1)
   }
@@ -109,18 +125,14 @@ const SendReviewInvitesRightTime: FC<Props> = ({
           className="ts-w-[300px] ts-capitalize"
           disabled={!selectedShopChannels.eTrustedChannelRef}
         >
-          {availableOrderStatusesAction.map(item => (
+          {sortSelectableFirst(productId).map(item => (
             <Option
               testId={`channel`}
               id={`channel`}
               key={item?.ID}
               value={'ID'}
-              selected={item?.ID?.toString() === selectedReviews?.service?.ID?.toString()}
-              disabled={
-                item?.ID?.toString() !== selectedReviews?.product?.ID?.toString() &&
-                item?.ID?.toString() !== CHECKOUT_TYPE &&
-                selectedReviews?.product?.ID?.toString() !== CHECKOUT_TYPE
-              }
+              selected={item?.ID?.toString() === serviceId}
+              disabled={isStatusLocked(item?.ID?.toString(), productId)}
               changeSelectedOption={() => {
                 setSelectedReviews({ service: item })
               }}
@@ -153,18 +165,14 @@ const SendReviewInvitesRightTime: FC<Props> = ({
               className="ts-w-[300px] ts-capitalize"
               disabled={!selectedShopChannels.eTrustedChannelRef}
             >
-              {availableOrderStatusesAction.map(item => (
+              {sortSelectableFirst(serviceId).map(item => (
                 <Option
                   testId={`channel`}
                   id={`channel`}
                   key={item.ID}
-                  selected={item?.ID?.toString() === selectedReviews?.product?.ID?.toString()}
+                  selected={item?.ID?.toString() === productId}
                   value={'ID'}
-                  disabled={
-                    item?.ID?.toString() !== selectedReviews?.service?.ID?.toString() &&
-                    item?.ID?.toString() !== CHECKOUT_TYPE &&
-                    selectedReviews?.service?.ID?.toString() !== CHECKOUT_TYPE
-                  }
+                  disabled={isStatusLocked(item?.ID?.toString(), serviceId)}
                   changeSelectedOption={() => setSelectedReviews({ product: item })}
                 >
                   <p className="ts-m-2 ts-text-default ts-font-normal ts-text-sm ts-capitalize">
