@@ -1,3 +1,10 @@
+## [1.29.0](https://github.com/trustedshops-public/connect-app-connector/compare/1.28.0...1.29.0) (2026-12-16)
+
+
+### Features
+
+* TPSCON-4333 list selectable order statuses right after checkout ([d0aec13](https://github.com/trustedshops-public/connect-app-connector/commit/d0aec13af4273da56b877c8a602389a202df4584))
+
 ## [1.28.0](https://github.com/trustedshops-public/connect-app-connector/compare/1.27.0...1.28.0) (2026-12-10)
 
 
