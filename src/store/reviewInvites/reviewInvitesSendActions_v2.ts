@@ -25,6 +25,14 @@ const defaultStatus = {
   event_type: CHECKOUT_TYPE,
 }
 
+const orderStatusEventTypeOf = (infoOfSystem: IUserInfo): string =>
+  `order_status_from_${infoOfSystem.nameOfSystem}`.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase()
+
+// Only the invite settings of these event types are the connector's own: checkout and the
+// shop system's order status. Settings of any other event type are never patched.
+const isConnectorEventType = (eventTypeName: string | undefined, infoOfSystem: IUserInfo) =>
+  eventTypeName === CHECKOUT_TYPE || eventTypeName === orderStatusEventTypeOf(infoOfSystem)
+
 const handleDefaultOrderStatusUpdate = async (
   element: IMappedChannel,
   infoOfSystem: IUserInfo,
@@ -39,6 +47,8 @@ const handleDefaultOrderStatusUpdate = async (
 
   inviteSettingsByChannel.forEach(invite => {
     const eventType = eventTypes.find(event => event.id === invite.eventTypeId)
+    if (!isConnectorEventType(eventType?.name, infoOfSystem)) return
+
     const isEnableProduct =
       eventType?.name === defaultStatus.name && infoOfSystem.allowsSendReviewInvitesForProduct
 
@@ -248,32 +258,36 @@ export const reviewInvitesActionsStore_v2 = (
         inviteSettings: InviteSettingsByChannelType[],
         newEventType?: EventType,
       ): Promise<void> => {
+        const knownEventTypes = newEventType?.id ? [...eventTypes, newEventType] : eventTypes
+        const eventTypeOf = (invite: InviteSettingsByChannelType) =>
+          knownEventTypes.find(event => event.id === invite.eventTypeId)
+
         promiseAllRequest(
-          inviteSettings.map(async invite => {
-            const eventType = (newEventType?.id ? [...eventTypes, newEventType] : eventTypes).find(
-              event => event.id === invite.eventTypeId,
-            )
-            const isEnableProduct =
-              eventType?.name === selectedReviewsProductType &&
-              info.allowsSendReviewInvitesForProduct
+          inviteSettings
+            .filter(invite => isConnectorEventType(eventTypeOf(invite)?.name, info))
+            .map(async invite => {
+              const eventType = eventTypeOf(invite)
+              const isEnableProduct =
+                eventType?.name === selectedReviewsProductType &&
+                info.allowsSendReviewInvitesForProduct
 
-            const isEnableService = eventType?.name === selectedReviewsServiceType
+              const isEnableService = eventType?.name === selectedReviewsServiceType
 
-            await patchInviteSettingsById(
-              selectedShopChannel,
-              info,
-              token as string,
-              invite.id as string,
-              {
-                serviceInviteConfiguration: {
-                  enabled: isEnableService,
+              await patchInviteSettingsById(
+                selectedShopChannel,
+                info,
+                token as string,
+                invite.id as string,
+                {
+                  serviceInviteConfiguration: {
+                    enabled: isEnableService,
+                  },
+                  productInviteConfiguration: {
+                    enabled: isEnableProduct,
+                  },
                 },
-                productInviteConfiguration: {
-                  enabled: isEnableProduct,
-                },
-              },
-            )
-          }),
+              )
+            }),
         )
       }
 
@@ -308,9 +322,7 @@ export const reviewInvitesActionsStore_v2 = (
       const selectedReviewsProductType = selectedReviews.product?.event_type as string
       const eventTypeServiceType = eventTypes.find(item => item.name === selectedReviewsServiceType)
       const eventTypeProductType = eventTypes.find(item => item.name === selectedReviewsProductType)
-      const order_status_event_type = `order_status_from_${info.nameOfSystem}`
-        .replace(/[^a-zA-Z0-9]/g, '_')
-        .toLowerCase()
+      const order_status_event_type = orderStatusEventTypeOf(info)
 
       if (!eventTypeServiceType || !eventTypeProductType) {
         await postEtrustedIEventType(selectedShopChannel, info, token as string, {
